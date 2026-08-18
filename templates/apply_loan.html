@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loan Application | Loan Approval System</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            padding: 20px;
+        }
+
+        .navbar-custom {
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            padding: 15px 0;
+        }
+
+        .navbar-brand-text {
+            font-size: 24px;
+            font-weight: 700;
+            color: white;
+        }
+
+        .form-container {
+            max-width: 800px;
+            margin: 30px auto;
+        }
+
+        .form-card {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            animation: slideIn 0.6s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .form-title {
+            font-size: 32px;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        .form-subtitle {
+            font-size: 16px;
+            color: #666;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .form-group-custom {
+            margin-bottom: 20px;
+        }
+
+        .form-label-custom {
+            font-size: 15px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+        }
+
+        .form-label-custom i {
+            margin-right: 8px;
+            color: #667eea;
+            width: 20px;
+        }
+
+        .form-control-custom, .form-select-custom {
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 12px 15px;
+            font-size: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .form-control-custom:focus, .form-select-custom:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+            outline: none;
+        }
+
+        .form-hint {
+            font-size: 13px;
+            color: #999;
+            margin-top: 6px;
+            display: flex;
+            align-items: center;
+        }
+
+        .form-hint i {
+            margin-right: 5px;
+        }
+
+        .input-group-custom {
+            position: relative;
+        }
+
+        .input-prefix {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-weight: 600;
+            color: #667eea;
+        }
+
+        .form-control-custom.with-prefix {
+            padding-left: 35px;
+        }
+
+        .form-row-custom {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        /* RANGE SLIDER FOR BETTER UX */
+        .range-input-wrapper {
+            position: relative;
+        }
+
+        .range-value {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 4px 10px;
+            border-radius: 5px;
+            font-weight: 600;
+            font-size: 13px;
+            margin-left: 10px;
+        }
+
+        /* SUBMIT BUTTON */
+        .btn-submit-custom {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 14px 40px;
+            font-size: 16px;
+            font-weight: 700;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+            margin-top: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-submit-custom:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.4);
+            color: white;
+        }
+
+        .btn-submit-custom:active {
+            transform: translateY(0);
+        }
+
+        .btn-submit-custom i {
+            margin-right: 10px;
+        }
+
+        /* FORM PROGRESS */
+        .form-progress {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 30px;
+            gap: 10px;
+        }
+
+        .progress-step {
+            flex: 1;
+            height: 6px;
+            background: #e0e0e0;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-step.active {
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+        }
+
+        /* TOOLTIP HELPERS */
+        .info-tooltip {
+            display: inline-block;
+            width: 18px;
+            height: 18px;
+            background: #667eea;
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 18px;
+            font-size: 12px;
+            cursor: help;
+            margin-left: 6px;
+            position: relative;
+        }
+
+        .info-tooltip:hover::after {
+            content: attr(data-hint);
+            position: absolute;
+            bottom: 125%;
+            left: -50px;
+            background: #333;
+            color: white;
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            white-space: nowrap;
+            z-index: 10;
+        }
+
+        @media (max-width: 768px) {
+            .form-card {
+                padding: 25px;
+            }
+
+            .form-title {
+                font-size: 26px;
+            }
+
+            .form-row-custom {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar-custom">
+    <div class="container">
+        <div class="navbar-brand-text">
+            <i class="fas fa-landmark"></i> Loan Approval System
+        </div>
+    </div>
+</nav>
+
+<!-- FORM CONTAINER -->
+<div class="form-container">
+    
+    <div class="form-card">
+        
+        <h1 class="form-title">🏦 Loan Application Form</h1>
+        <p class="form-subtitle">Fill in your details to check your loan approval eligibility</p>
+
+        <!-- PROGRESS INDICATOR -->
+        <div class="form-progress">
+            <div class="progress-step active"></div>
+            <div class="progress-step active"></div>
+            <div class="progress-step"></div>
+        </div>
+
+        <form action="/predict" method="POST" id="loanForm">
+
+            <!-- SECTION 1: PERSONAL DETAILS -->
+            <h5 style="color: #667eea; margin: 25px 0 15px 0; font-weight: 700;">
+                <i class="fas fa-user"></i> Personal Information
+            </h5>
+
+            <div class="form-row-custom">
+                
+                <div class="form-group-custom">
+                    <label class="form-label-custom">
+                        <i class="fas fa-users"></i> Number of Dependents
+                        <span class="info-tooltip" data-hint="Family members dependent on you">?</span>
+                    </label>
+                    <input type="number" 
+                           name="dependents" 
+                           class="form-control-custom" 
+                           placeholder="0, 1, 2, 3..." 
+                           min="0" 
+                           max="10"
+                           required>
+                    <div class="form-hint">
+                        <i class="fas fa-info-circle"></i> How many people depend on your income
+                    </div>
+                </div>
+
+                <div class="form-group-custom">
+                    <label class="form-label-custom">
+                        <i class="fas fa-graduation-cap"></i> Education Level
+                        <span class="info-tooltip" data-hint="Graduates have higher approval rates">?</span>
+                    </label>
+                    <select name="education" class="form-select-custom" required>
+                        <option value="">-- Select Education --</option>
+                        <option value="1">✓ Graduate</option>
+                        <option value="0">✗ Not Graduate</option>
+                    </select>
+                    <div class="form-hint">
+                        <i class="fas fa-info-circle"></i> Your educational qualification
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- SECTION 2: EMPLOYMENT DETAILS -->
+            <h5 style="color: #667eea; margin: 25px 0 15px 0; font-weight: 700;">
+                <i class="fas fa-briefcase"></i> Employment Details
+            </h5>
+
+            <div class="form-row-custom">
+
+                <div class="form-group-custom">
+                    <label class="form-label-custom">
+                        <i class="fas fa-briefcase"></i> Employment Type
+                        <span class="info-tooltip" data-hint="Salaried employees have lower risk">?</span>
+                    </label>
+                    <select name="self_employed" class="form-select-custom" required>
+                        <option value="">-- Select Type --</option>
+                        <option value="0">💼 Salaried Employee</option>
+                        <option value="1">🏪 Self Employed</option>
+                    </select>
+                    <div class="form-hint">
+                        <i class="fas fa-info-circle"></i> Your employment status
+                    </div>
+                </div>
+
+                <div class="form-group-custom">
+                    <label class="form-label-custom">
+                        <i class="fas fa-money-bill-wave"></i> Annual Income
+                        <span class="info-tooltip" data-hint="In INR (Indian Rupees)">?</span>
+                    </label>
+                    <div class="input-group-custom">
+                        <span class="input-prefix">₹</span>
+                        <input type="number" 
+                               name="income" 
+                               class="form-control-custom with-prefix" 
+                               placeholder="500000" 
+                               min="0"
+                               required>
+                    </div>
+                    <div class="form-hint">
+                        <i class="fas fa-info-circle"></i> Your total yearly income
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- SECTION 3: LOAN DETAILS -->
+            <h5 style="color: #667eea; margin: 25px 0 15px 0; font-weight: 700;">
+                <i class="fas fa-hand-holding-usd"></i> Loan Details
+            </h5>
+
+            <div class="form-row-custom">
+
+                <div class="form-group-custom">
+                    <label class="form-label-custom">
+                        <i class="fas fa-hand-holding-usd"></i> Loan Amount
+                        <span class="info-tooltip" data-hint="Amount you want to borrow">?</span>
+                    </label>
+                    <div class="input-group-custom">
+                        <span class="input-prefix">₹</span>
+                        <input type="number" 
+                               name="loan_amount" 
+                               class="form-control-custom with-prefix" 
+                               placeholder="1500000" 
+                               min="0"
+                               required>
+                    </div>
+                    <div class="form-hint">
+                        <i class="fas fa-info-circle"></i> Amount you wish to borrow
+                    </div>
+                </div>
+
+                <div class="form-group-custom">
+                    <label class="form-label-custom">
+                        <i class="fas fa-calendar-alt"></i> Loan Term (Months)
+                        <span class="info-tooltip" data-hint="360 months = 30 years">?</span>
+                    </label>
+                    <input type="number" 
+                           name="loan_term" 
+                           class="form-control-custom" 
+                           placeholder="360 (30 years)" 
+                           min="1"
+                           max="600"
+                           required>
+                    <div class="form-hint">
+                        <i class="fas fa-info-circle"></i> Repayment period in months
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- SECTION 4: CREDIT SCORE -->
+            <h5 style="color: #667eea; margin: 25px 0 15px 0; font-weight: 700;">
+                <i class="fas fa-credit-card"></i> Credit Information
+            </h5>
+
+            <div class="form-group-custom">
+                <label class="form-label-custom">
+                    <i class="fas fa-chart-line"></i> CIBIL Score
+                    <span class="info-tooltip" data-hint="Range: 300-900 | Higher is better">?</span>
+                </label>
+                <input type="number" 
+                       name="cibil" 
+                       class="form-control-custom" 
+                       placeholder="750 (300-900)" 
+                       min="300"
+                       max="900"
+                       required>
+                <div class="form-hint">
+                    <i class="fas fa-info-circle"></i> Your credit score (higher score = better chances)
+                </div>
+            </div>
+
+            <!-- SUBMIT BUTTON -->
+            <button type="submit" class="btn-submit-custom">
+                <i class="fas fa-search"></i> Check Eligibility
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+<script>
+    // Real-time form validation
+    const form = document.getElementById('loanForm');
+    form.addEventListener('submit', function(e) {
+        const income = parseFloat(document.querySelector('input[name="income"]').value);
+        const loanAmount = parseFloat(document.querySelector('input[name="loan_amount"]').value);
+        
+        if (loanAmount > income * 5) {
+            e.preventDefault();
+            alert('⚠️ Warning: Loan amount is too high compared to your income!\n\nLoan-to-Income Ratio: ' + (loanAmount/income).toFixed(2));
+        }
+    });
+</script>
+
+</body>
+</html>
